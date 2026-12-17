@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'cn.bandlink.guard'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'cn.bandlink.guard'
+        minSdk 31
+        targetSdk 36
+        versionCode 4
+        versionName '1.3'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+android.applicationVariants.all { variant ->
+    variant.outputs.all { outputFileName = '腕讯-' + variant.versionName + '-' + variant.buildType.name + '.apk' }
+}

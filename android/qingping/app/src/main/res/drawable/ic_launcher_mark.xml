@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:name="card"
+        android:fillColor="#E8F6AD"
+        android:pathData="M46.3,33.75 H71.65 C75.35,33.75 77.04,36.92 75.52,40.35 L71.28,51.72
+            C76.08,47.23 79.15,43.48 81.1,40.15 C79.72,47.34 75.18,58.5 69.03,67.33
+            C65.85,71.72 61.76,74.15 56.87,74.15 H32.4 C28.42,74.15 25.54,71.24 27.08,67.15
+            L31.54,55.26 C32.2,53.43 33.36,52.47 35.12,51.38 C40.36,48.31 46.07,45.96 53.07,43.63
+            C45.47,44.51 38.79,46.15 34.08,48.84 L38.29,38.69 C39.49,35.54 42.67,33.75 46.3,33.75 Z" />
+    <path
+        android:name="fold"
+        android:fillColor="#94C8A0"
+        android:pathData="M43.4,74.15 C44.9,70.77 49.18,67.36 55.2,63.54
+            C60.48,60.08 66.08,56.7 71.28,51.72 C76.08,47.23 79.15,43.48 81.1,40.15
+            C79.72,47.34 75.18,58.5 69.03,67.33 C65.85,71.72 61.76,74.15 56.87,74.15 Z" />
+</vector>

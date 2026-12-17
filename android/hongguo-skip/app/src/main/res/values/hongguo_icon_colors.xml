@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hongguo_icon_background">#361633</color>
+    <color name="hongguo_icon_marker">#FCEAE7</color>
+    <color name="hongguo_icon_arrow">#FFA188</color>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- The gap exposes the fold when the launcher tints the whole mark one color. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46.3,33.75 H71.65 C75.35,33.75 77.04,36.92 75.52,40.35 L71.28,51.72
+            C65.64,56.14 60.26,59.12 54.52,62.73 C47.98,66.84 43.5,70.4 41.96,74.15
+            H32.4 C28.42,74.15 25.54,71.24 27.08,67.15 L31.54,55.26
+            C32.2,53.43 33.36,52.47 35.12,51.38 C40.36,48.31 46.07,45.96 53.07,43.63
+            C45.47,44.51 38.79,46.15 34.08,48.84 L38.29,38.69 C39.49,35.54 42.67,33.75 46.3,33.75 Z
+            M45.4,74.15 C47.08,71.29 50.96,68.1 55.96,64.91 C66.49,58.32 75.66,51.04 81.1,40.15
+            C79.72,47.34 75.18,58.5 69.03,67.33 C65.85,71.72 61.76,74.15 56.87,74.15 Z" />
+</vector>

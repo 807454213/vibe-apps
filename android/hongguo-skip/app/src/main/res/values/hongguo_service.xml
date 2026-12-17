@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hongguo_app_name">红果跳过助手</string>
+    <string name="hongguo_service_summary">短剧插播广告可上滑时自动继续</string>
+    <string name="hongguo_service_description">仅在红果短剧播放页查找广告结束提示，出现上滑提示后自动上滑。对绘制在画面上的提示，助手会在本机内存中识别当前窗口底部。离开播放页后停止识别。</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">清屏</string>
+    <string name="service_description">清屏读取前台可见控件，点击开屏广告的跳过按钮，或在特定广告跳转后返回。仅对你开启图片识别的应用，在开屏时短暂截取该窗口并在本机识别。图片不保存、不上传。仅在本机保存应用包名、次数和设置，不联网。</string>
+    <string name="service_summary">跳过可识别的开屏广告，并统计拦截次数</string>
+    <plurals name="app_total">
+        <item quantity="other">%1$d 个应用</item>
+    </plurals>
+</resources>
