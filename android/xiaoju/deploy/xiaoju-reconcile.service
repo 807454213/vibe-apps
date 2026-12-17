@@ -1,0 +1,13 @@
+[Unit]
+Description=Xiaoju payment order and refund status reconciliation
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/xiaoju/deploy
+ExecStart=/usr/bin/docker compose --env-file operator.env -f compose.yaml -f compose.payments.yaml exec -T api python -m service.billing_ops reconcile --execute --limit 30
+TimeoutStartSec=15min
+NoNewPrivileges=true
+

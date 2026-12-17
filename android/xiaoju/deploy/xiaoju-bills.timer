@@ -1,0 +1,13 @@
+[Unit]
+Description=Daily Xiaoju trade bill acquisition with bounded retries
+
+[Timer]
+OnBootSec=3min
+OnCalendar=*-*-* 10:30:00 Asia/Shanghai
+OnUnitActiveSec=30min
+RandomizedDelaySec=30s
+Persistent=true
+Unit=xiaoju-bills.service
+
+[Install]
+WantedBy=timers.target

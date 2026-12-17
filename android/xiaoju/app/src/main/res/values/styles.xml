@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">小句</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#C44E2B</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#F7F8F5</item>
+    </style>
+    <string name="service_description">微信 / QQ 已适配聊天页识别；其他主动添加的应用提供手动入口。微信本机画面识别需单独同意，画面和识别结果不保存、不上传；其他应用不自动截图。默认确认选区后上传给豆包；可在首页选择微信 / QQ 跳过确认，点击 AI 即上传自动选区并生成。点选填入时可聚焦当前聊天输入框（必要时展开键盘），在本机核对当前聊天和草稿，已有内容先确认替换；草稿不保存、不上传，失败可复制。不会切换输入法或自动发送。</string>
+    <string name="connection_ok">连接成功，模型已返回三种回复。\n\n%1$s</string>
+</resources>

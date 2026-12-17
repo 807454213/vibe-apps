@@ -1,0 +1,8 @@
+<resources>
+    <item name="profile_nickname" type="id" />
+    <item name="profile_background" type="id" />
+    <item name="profile_personality" type="id" />
+    <item name="profile_style" type="id" />
+    <item name="profile_boundaries" type="id" />
+    <item name="profile_enabled" type="id" />
+</resources>

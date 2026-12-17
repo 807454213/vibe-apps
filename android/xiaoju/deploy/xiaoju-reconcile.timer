@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically check Xiaoju payment and refund status
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+RandomizedDelaySec=20s
+Unit=xiaoju-reconcile.service
+
+[Install]
+WantedBy=timers.target

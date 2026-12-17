@@ -1,0 +1,33 @@
+{
+	email {$ACME_EMAIL}
+	admin off
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 15s
+			write 50s
+			idle 30s
+		}
+	}
+}
+
+{$PUBLIC_DOMAIN} {
+	request_body {
+		max_size 4MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+	}
+	reverse_proxy api:8000 {
+		# Always replace caller-supplied values. Do not trust public X-Forwarded-For.
+		header_up X-Xiaoju-Proxy-Key {$REPLY_PROXY_SECRET}
+		header_up X-Xiaoju-Client-IP {remote_host}
+		header_up X-Forwarded-Proto https
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 45s
+		}
+	}
+}

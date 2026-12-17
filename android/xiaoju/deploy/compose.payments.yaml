@@ -1,0 +1,22 @@
+# Optional override; this file does not enable payments by itself.
+services:
+  api:
+    env_file:
+      - merchant.env
+    environment:
+      REPLY_BILL_START_DATE: ${REPLY_BILL_START_DATE:-}
+      WECHAT_MERCHANT_KEY_FILE: /run/secrets/wechat_merchant_key
+      WECHAT_PLATFORM_KEY_FILE: /run/secrets/wechat_platform_key
+      WECHAT_API_V3_KEY_FILE: /run/secrets/wechat_api_v3_key
+    secrets:
+      - wechat_merchant_key
+      - wechat_platform_key
+      - wechat_api_v3_key
+
+secrets:
+  wechat_merchant_key:
+    file: ${REPLY_SECRET_DIR:?Set REPLY_SECRET_DIR}/wechat_merchant_key.pem
+  wechat_platform_key:
+    file: ${REPLY_SECRET_DIR:?Set REPLY_SECRET_DIR}/wechat_platform_key.pem
+  wechat_api_v3_key:
+    file: ${REPLY_SECRET_DIR:?Set REPLY_SECRET_DIR}/wechat_api_v3_key

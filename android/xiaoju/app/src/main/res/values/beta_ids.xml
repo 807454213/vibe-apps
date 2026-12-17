@@ -1,0 +1,6 @@
+<resources>
+    <item name="feedback_category" type="id" />
+    <item name="feedback_description" type="id" />
+    <item name="feedback_diagnostics" type="id" />
+    <item name="feedback_error" type="id" />
+</resources>

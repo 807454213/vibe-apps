@@ -1,0 +1,9 @@
+<resources>
+    <item name="account_username" type="id" />
+    <item name="account_password" type="id" />
+    <item name="account_result" type="id" />
+    <item name="recovery_username" type="id" />
+    <item name="recovery_code_input" type="id" />
+    <item name="recovery_password" type="id" />
+    <item name="recovery_password_confirm" type="id" />
+</resources>

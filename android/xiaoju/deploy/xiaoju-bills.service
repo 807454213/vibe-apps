@@ -1,0 +1,12 @@
+[Unit]
+Description=Xiaoju verified daily trade bills and local ledger comparison
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/xiaoju/deploy
+ExecStart=/usr/bin/docker compose --env-file operator.env -f compose.yaml -f compose.payments.yaml exec -T api python -m service.billing_ops bill-daily --execute --limit 3
+TimeoutStartSec=15min
+NoNewPrivileges=true

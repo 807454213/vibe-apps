@@ -1,0 +1,57 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+def deviceQa = providers.gradleProperty('replyDeviceQa').getOrElse('false') == 'true'
+
+android {
+    namespace 'local.reply.assistant'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'local.reply.assistant'
+        minSdk 34
+        targetSdk 36
+        versionCode 29
+        versionName '1.8.0-rc6'
+        buildConfigField 'String', 'SERVICE_BASE_URL', groovy.json.JsonOutput.toJson(providers.gradleProperty('replyServiceUrl').getOrElse(''))
+        def wechatAppId = providers.gradleProperty('replyWechatAppId').getOrElse('')
+        if (wechatAppId && !(wechatAppId ==~ /wx[a-fA-F0-9]{16}/)) throw new GradleException('Invalid WeChat AppID')
+        buildConfigField 'String', 'WECHAT_APP_ID', groovy.json.JsonOutput.toJson(wechatAppId)
+        manifestPlaceholders = [wechatPayEnabled: wechatAppId ? 'true' : 'false']
+        testInstrumentationRunner(deviceQa ? 'local.reply.assistant.DeviceVerificationRunner' : 'android.test.InstrumentationTestRunner')
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('REPLY_KEYSTORE')) {
+                storeFile file(System.getenv('REPLY_KEYSTORE'))
+                storePassword System.getenv('REPLY_KEYSTORE_PASSWORD')
+                keyAlias 'reply-assistant'
+                keyPassword System.getenv('REPLY_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            if (deviceQa) { applicationIdSuffix '.qa'; versionNameSuffix '-qa' }
+            if (System.getenv('REPLY_KEYSTORE')) signingConfig signingConfigs.release
+            buildConfigField 'String', 'SERVICE_BASE_URL', groovy.json.JsonOutput.toJson(providers.gradleProperty('replyServiceUrlDebug').getOrElse('http://127.0.0.1:8765'))
+        }
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    buildFeatures { buildConfig true }
+    sourceSets { if (deviceQa) debug.res.srcDir('src/deviceQa/res') }
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.all { systemProperty 'replyPromptContract', rootProject.file('service/prompt-contract.json').absolutePath }
+    }
+}
+
+dependencies {
+    implementation 'com.tencent.mm.opensdk:wechat-sdk-android:6.8.40'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    testImplementation 'org.json:json:20240303'
+}
