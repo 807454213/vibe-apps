@@ -10,4 +10,4 @@ Android 应用合集。每个项目可独立构建，点击项目名查看使用
 
 以上 APK 使用 Android 调试签名，供测试使用。清屏和红果跳过助手依赖无障碍服务，请阅读对应项目说明后决定是否授权。腕讯按蓝牙名称匹配唯一已配对的小米手环 10，公开版尚未经过真机复测。
 
-[Windows 通知转发工具](https://github.com/807454213/vibe-windows) 单独维护。
+[Windows 通知转发工具](android/BandLinkGuard/windows)与腕讯一起发布。
